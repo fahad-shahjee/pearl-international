@@ -1,0 +1,1601 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    PEARL INTERNATIONAL - IMAGE SETUP GUIDE                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📁 REQUIRED FOLDER STRUCTURE:
+pearl-website/
+├── index.html (this file)
+├── catalogue.pdf
+└── images/
+    ├── logo-white.png (navbar + footer logo, white version on transparent/dark BG)
+    ├── hero-background.jpg (large hero section background, min 1920x800px)
+    ├── categories/
+    │   ├── safety-gloves.jpg
+    │   ├── industrial-aprons.jpg
+    │   ├── protective-sleeves.jpg
+    │   └── industrial-uniforms.jpg
+    ├── about/
+    │   └── factory.jpg (your manufacturing facility photo)
+    └── products/
+        ├── glove-placeholder.jpg (default glove image until individual products added)
+        ├── apron-placeholder.jpg
+        ├── sleeve-placeholder.jpg
+        └── coverall-placeholder.jpg
+
+📸 IMAGE SPECIFICATIONS:
+• Logo: 200x200px PNG, transparent background, WHITE color
+• Hero background: 1920x1080px JPG, professional product photo or factory
+• Category images: 800x600px JPG (4:3 ratio)
+• Product images: 600x600px JPG (1:1 square ratio)
+• About/factory: 1200x800px JPG
+
+🎨 LATER: INDIVIDUAL PRODUCT IMAGES
+When you have individual product photos, update the JavaScript catalog (line ~1120):
+- Find each product entry like: {code:'P1-025', name:'...', img:iG}
+- Replace iG with: 'images/products/welding-glove-p1-025.jpg'
+- Example: {code:'P1-025', name:'Cow Split Blue Welding Gloves', img:'images/products/p1-025.jpg'}
+
+✅ DEPLOYMENT CHECKLIST:
+□ Upload all images to correct folders
+□ Upload catalogue.pdf to root directory
+□ Rename this file to index.html
+□ Upload to public_html folder on Hostinger
+□ Test all images load correctly
+□ Test catalogue download button
+
+🔗 Need help? Contact: [your developer email]
+-->
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="google-site-verification" content="x9QGoXN42sZUnzYLchmDsvfmm7lxfUtb5LMplezN1ZQ"/>
+  <!-- ═══════════════════════════════════════
+       SEO - PRIMARY META TAGS
+  ═══════════════════════════════════════ -->
+  <meta name="title" content="Pearl International – Industrial Safety Gloves & Workwear Manufacturer Pakistan"/>
+  <meta name="description" content="Pearl International manufactures premium leather safety gloves, welding gloves, industrial aprons and protective workwear since 1992. B2B supplier exporting to UK, UAE, Australia, Germany & 15+ countries. Bulk orders, custom OEM, flexible MOQ. Karachi, Pakistan."/>
+  <meta name="keywords" content="safety gloves manufacturer Pakistan, leather welding gloves supplier, industrial safety gloves bulk, welding gloves wholesale, driver gloves manufacturer, rigger gloves Pakistan, industrial aprons manufacturer, protective sleeves supplier, coveralls workwear Pakistan, B2B safety equipment exporter, custom OEM leather gloves, safety workwear manufacturer Karachi, industrial gloves wholesale, leather safety gloves exporter, bulk safety gloves supplier, protective equipment manufacturer Pakistan, safety gloves UK supplier, welding gloves Australia, industrial gloves UAE, leather gloves Germany, safety gloves distributor, work gloves manufacturer, EN388 gloves Pakistan, CE certified safety gloves"/>
+  <meta name="author" content="Pearl International"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="language" content="English"/>
+  <meta name="revisit-after" content="7 days"/>
+  <meta name="category" content="Industrial Safety Products, Manufacturing, B2B"/>
+  <link rel="canonical" href="https://www.pearlinternational.org/"/>
+
+  <!-- ═══════════════════════════════════════
+       SEO - OPEN GRAPH (Facebook, LinkedIn, WhatsApp)
+       When someone shares your link these show up
+  ═══════════════════════════════════════ -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://www.pearlinternational.org/"/>
+  <meta property="og:site_name" content="Pearl International"/>
+  <meta property="og:title" content="Pearl International – Industrial Safety Gloves & Workwear Manufacturer"/>
+  <meta property="og:description" content="Premium leather safety gloves and protective workwear since 1992. Supplying distributors across UK, UAE, Australia, Germany & 15+ global markets. Bulk orders welcome. Custom OEM available."/>
+  <meta property="og:image" content="https://www.pearlinternational.org/images/hero-background.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:locale" content="en_US"/>
+
+  <!-- ═══════════════════════════════════════
+       SEO - TWITTER CARD
+  ═══════════════════════════════════════ -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Pearl International – Industrial Safety Gloves Manufacturer Pakistan"/>
+  <meta name="twitter:description" content="B2B manufacturer of leather safety gloves, welding gloves & industrial workwear. Exporting to 15+ countries since 1992. Custom OEM & bulk orders."/>
+  <meta name="twitter:image" content="https://www.pearlinternational.org/images/hero-background.jpg"/>
+
+  <!-- ═══════════════════════════════════════
+       SEO - SCHEMA.ORG STRUCTURED DATA
+       Tells Google exactly what your business is
+  ═══════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.pearlinternational.org/#organization",
+        "name": "Pearl International",
+        "url": "https://www.pearlinternational.org",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.pearlinternational.org/images/logo-white.png"
+        },
+        "description": "Pearl International is a B2B manufacturer of industrial safety gloves, leather welding gloves, protective aprons, arm sleeves and industrial workwear based in Karachi, Pakistan. Established in 1992, we export to 15+ countries worldwide.",
+        "foundingDate": "1992",
+        "numberOfEmployees": {"@type": "QuantitativeValue", "value": "100+"},
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "126/2 Mumtaz Manzil, Bihar Colony",
+          "addressLocality": "Karachi",
+          "addressRegion": "Sindh",
+          "postalCode": "74200",
+          "addressCountry": "PK"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+92-21-32370620",
+            "contactType": "sales",
+            "areaServed": "Worldwide",
+            "availableLanguage": "English"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+92-300-3931059",
+            "contactType": "customer service",
+            "areaServed": "Worldwide",
+            "availableLanguage": "English"
+          }
+        ],
+        "email": "sales@pearlinternational.org",
+        "sameAs": [
+          "https://www.linkedin.com/company/pearl-international-manufacturing",
+          "https://www.instagram.com/official.pearlinternational/",
+          "https://www.facebook.com/profile.php?id=61565845242094"
+        ],
+        "areaServed": ["GB","AU","DE","FR","AE","SA","US","PK","NL","BE","IT","ES","CA","NZ","QA"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Industrial Safety Products Catalog",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Product",
+                "name": "Leather Welding Gloves",
+                "description": "Heavy-duty cow split leather welding gloves with reinforced palm and heat-resistant stitching",
+                "category": "Industrial Safety Gloves",
+                "brand": {"@type": "Brand", "name": "Pearl International"}
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Product",
+                "name": "Leather Driver Gloves",
+                "description": "Premium grain leather driver gloves for industrial and logistics use",
+                "category": "Industrial Safety Gloves",
+                "brand": {"@type": "Brand", "name": "Pearl International"}
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Product",
+                "name": "Industrial Leather Aprons",
+                "description": "Heavy-duty leather aprons for welding, fabrication and chemical handling",
+                "category": "Industrial Protective Wear",
+                "brand": {"@type": "Brand", "name": "Pearl International"}
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Product",
+                "name": "Protective Arm Sleeves",
+                "description": "Full-length leather arm sleeves for welding and heat protection",
+                "category": "Industrial Protective Wear",
+                "brand": {"@type": "Brand", "name": "Pearl International"}
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Product",
+                "name": "Industrial Coveralls",
+                "description": "High-visibility coveralls with reflective strips for industrial environments",
+                "category": "Industrial Uniforms",
+                "brand": {"@type": "Brand", "name": "Pearl International"}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.pearlinternational.org/#website",
+        "url": "https://www.pearlinternational.org",
+        "name": "Pearl International",
+        "description": "B2B Industrial Safety Products Manufacturer – Leather Gloves, Aprons, Workwear",
+        "publisher": {"@id": "https://www.pearlinternational.org/#organization"},
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.pearlinternational.org/?search={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://www.pearlinternational.org/#localbusiness",
+        "name": "Pearl International",
+        "image": "https://www.pearlinternational.org/images/hero-background.jpg",
+        "url": "https://www.pearlinternational.org",
+        "telephone": "+92-21-32370620",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "126/2 Mumtaz Manzil, Bihar Colony",
+          "addressLocality": "Karachi",
+          "addressRegion": "Sindh",
+          "addressCountry": "PK"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "24.8607",
+          "longitude": "67.0011"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the minimum order quantity for safety gloves?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our standard minimum order quantity (MOQ) is 500 pairs per product code. For mixed orders or new customers, we can accommodate smaller quantities. Custom OEM/private label orders require 1,000 pairs minimum."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you manufacture custom branded safety gloves?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Pearl International offers complete OEM and private label manufacturing. We can add your brand logo, custom packaging, hang tags and labels. MOQ for private label is 1,000 pairs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which countries does Pearl International export to?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We export to 15+ countries including United Kingdom, Australia, Germany, France, UAE, Saudi Arabia, United States, Netherlands, Belgium and more. We handle all export documentation including commercial invoice, packing list, certificate of origin and EUR1 form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does production take for bulk safety glove orders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard products take 15-20 business days after deposit confirmation. Custom branded products take 25-30 days. Rush orders are available within 10-12 days with a surcharge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get samples before placing a bulk order?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we offer product samples shipped worldwide via DHL or FedEx within 5-7 business days. Use our Request Samples page to submit your shipping details and product requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What payment terms does Pearl International offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We accept 30% deposit upon order confirmation and 70% balance before shipment. Payment methods include T/T bank transfer, L/C at sight, and Western Union for sample orders."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- ═══════════════════════════════════════
+       SEO - ADDITIONAL PERFORMANCE HINTS
+  ═══════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="dns-prefetch" href="https://wa.me"/>
+
+<title>Safety Gloves Manufacturer Pakistan | Industrial Workwear | Pearl International</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#00318f;
+  --ink2:#1a2035;
+  --blue:#00318f;
+  --blue2:#00318f;
+  --blue3:#2a6dd9;
+  --white:#ffffff;
+  --off:#f7f8fc;
+  --g100:#f1f4fb;
+  --g200:#e2e8f6;
+  --g400:#94a3b8;
+  --g500:#64748b;
+  --g600:#475569;
+  --g700:#1e293b;
+  --g900:#00318f;
+  --H:'League Spartan',sans-serif;
+  --B:'Inter',sans-serif;
+  --r:10px;
+  --sh:0 2px 16px rgba(0,49,143,.08);
+  --sh2:0 8px 40px rgba(0,49,143,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--B);color:var(--g700);background:var(--off);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f1f4fb}
+::-webkit-scrollbar-thumb{background:var(--blue3);border-radius:3px}
+
+/* ═══ NAVBAR ═══ */
+#navbar{
+  position:sticky;top:0;z-index:300;
+  background:#ffffff;
+  border-bottom:1px solid #e2e8f0;
+  box-shadow:0 2px 16px rgba(0,0,0,.06);
+}
+.nav-inner{
+  max-width:1340px;margin:0 auto;
+  display:flex;align-items:center;height:70px;
+  padding:0 2rem;gap:0;
+}
+.nb-left{
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  padding-right:2rem;border-right:1px solid #e2e8f0;
+  flex-shrink:0;
+}
+/* Logo — mix-blend removes white bg; fallback is inline SVG circle */
+.nb-logo-wrap{
+  width:44px;height:44px;border-radius:50%;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  background:transparent;
+}
+.nb-logo-wrap img{
+  width:44px;height:44px;object-fit:contain;border-radius:50%;
+  filter:invert(1) brightness(0) saturate(1) invert(30%) sepia(80%) saturate(500%) hue-rotate(200deg) brightness(0.5);
+}
+.nb-brand{font-family:var(--H);font-size:1rem;font-weight:700;color:var(--blue2);letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
+.nb-brand span{display:block;font-size:.52rem;font-weight:500;color:var(--g400);letter-spacing:.18em;text-transform:uppercase;margin-top:2px}
+
+.nb-center{flex:1;display:flex;align-items:center;justify-content:center;gap:0;padding:0 1rem}
+.nb-center a{
+  font-family:var(--H);font-size:.75rem;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--g500);
+  padding:0 1rem;height:70px;display:flex;align-items:center;
+  border-bottom:3px solid transparent;
+  transition:color .15s,border-color .15s;cursor:pointer;white-space:nowrap;
+}
+.nb-center a:hover{color:var(--blue2);border-bottom-color:var(--blue2)}
+.nb-center a.active{color:var(--blue2);border-bottom-color:var(--blue2)}
+
+.nb-right{
+  display:flex;align-items:center;gap:.75rem;
+  padding-left:2rem;border-left:1px solid #e2e8f0;
+  flex-shrink:0;
+}
+.nb-cat{
+  font-family:var(--H);font-size:.7rem;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;
+  background:var(--blue2);color:#fff;
+  padding:.55rem 1.2rem;border-radius:6px;
+  border:none;transition:background .15s,transform .15s,box-shadow .15s;
+  display:flex;align-items:center;gap:.4rem;white-space:nowrap;
+}
+.nb-cat:hover{background:var(--blue);transform:translateY(-1px);box-shadow:0 4px 14px rgba(37,99,235,.3)}
+
+.hamburger{display:none;background:none;border:none;color:var(--blue2);padding:.5rem;margin-left:auto;align-items:center;justify-content:center}
+#mob-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;
+  background:#ffffff;z-index:299;
+  border-top:1px solid #e2e8f0;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+  max-height:calc(100vh - 70px);overflow-y:auto;
+}
+#mob-menu a{
+  display:flex;align-items:center;padding:1rem 1.5rem;
+  font-family:var(--H);font-size:.82rem;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;
+  color:var(--g600);
+  border-bottom:1px solid #f1f5f9;
+  cursor:pointer;transition:background .15s,color .15s;gap:.6rem;
+}
+#mob-menu a:hover,#mob-menu a.active{background:#eff6ff;color:var(--blue2)}
+#mob-menu a svg{flex-shrink:0;opacity:.6}
+#mob-menu a.active svg{opacity:1;color:var(--blue2)}
+.mob-cat{
+  margin:1rem 1.5rem 1.25rem;
+  background:var(--blue2);color:#fff;
+  font-family:var(--H);font-size:.75rem;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;
+  padding:.75rem 1.2rem;border-radius:6px;
+  display:flex;align-items:center;gap:.5rem;border:none;
+  width:calc(100% - 3rem);
+}
+
+/* ═══ PAGE SYSTEM ═══ */
+.page{display:none;overflow:hidden}.page.active{display:block;overflow:hidden}
+
+/* ═══ BUTTONS ═══ */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--H);font-size:.8rem;font-weight:700;
+  transition:all .2s cubic-bezier(.22,.61,.36,1);
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:.85rem 2rem;border-radius:7px;
+  border:2px solid transparent;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.btn-blue{background:var(--blue2);color:#fff;border-color:var(--blue2)}
+.btn-blue:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,49,143,.3)}
+.btn-white{background:#fff;color:var(--ink);border-color:#fff}
+.btn-white:hover{background:var(--g100);border-color:var(--g100);transform:translateY(-1px)}
+.btn-outline-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-outline-w:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-outline-b{background:transparent;color:var(--g900);border-color:var(--g200)}
+.btn-outline-b:hover{background:var(--g100);border-color:var(--g400)}
+.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-dark:hover{background:var(--ink2);transform:translateY(-2px);box-shadow:var(--sh2)}
+.btn-sm{padding:.55rem 1.2rem;font-size:.7rem}
+
+/* ═══ LAYOUT ═══ */
+.wrap{max-width:1340px;margin:0 auto;padding:0 2rem}
+.wrap-md{max-width:960px;margin:0 auto;padding:0 2rem}
+.sec{padding:5.5rem 2rem;background:#fff}
+.sec-alt{background:var(--off)}
+.sec-blue{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%)}
+
+.sec-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--H);font-size:.62rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--blue2);background:#eef3ff;
+  padding:.28rem .85rem;border-radius:20px;margin-bottom:1rem;
+}
+.sec-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue2);display:block}
+.sec-head{margin-bottom:3.5rem}
+.sec-head.center{text-align:center}
+.sec-head.center .sec-tag{margin-left:auto;margin-right:auto;display:inline-flex}
+.sec-head h2{
+  font-family:var(--H);font-size:clamp(1.8rem,3.2vw,2.8rem);
+  font-weight:800;letter-spacing:-.01em;
+  color:var(--g900);line-height:1.1;margin-bottom:.75rem;
+}
+.sec-head.on-dark h2{color:#fff}
+.sec-head p{font-size:.93rem;color:var(--g500);line-height:1.85;max-width:46rem}
+.sec-head.center p{margin:0 auto}
+.sec-head.on-dark p{color:rgba(255,255,255,.55)}
+
+/* ═══ HERO ═══ */
+.hero{
+  background:#00318f;
+  padding:5.5rem 2rem 5rem;position:relative;overflow:hidden;
+  min-height:560px;display:flex;align-items:center;
+  margin:0;
+}
+/* Industrial grid texture */
+.hero-tex{
+  position:absolute;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+/* Subtle radial glow — bottom right */
+.hero::after{
+  content:'';position:absolute;right:-10%;bottom:-20%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,49,143,.18) 0%,transparent 65%);
+  z-index:0;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 300px;
+  gap:4rem;align-items:center;
+  max-width:1340px;margin:0 auto;width:100%;position:relative;z-index:2;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--H);font-size:.63rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.05);
+  padding:.32rem 1rem;border-radius:20px;margin-bottom:1.75rem;
+}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{
+  font-family:var(--H);
+  font-size:clamp(2.6rem,5vw,4.5rem);
+  font-weight:900;color:#fff;
+  letter-spacing:-.02em;line-height:1.02;
+  margin-bottom:1.5rem;
+}
+.hero h1 .hl{color:rgba(255,255,255,.4)}
+.hero-sub{font-size:.97rem;color:rgba(255,255,255,.55);line-height:1.85;max-width:32rem;margin-bottom:1.25rem}
+.hero-pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.25rem}
+.hero-pill{
+  display:flex;align-items:center;gap:.4rem;
+  font-family:var(--H);font-size:.62rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  padding:.32rem .85rem;border-radius:20px;
+}
+.hero-pill svg{color:rgba(255,255,255,.4);flex-shrink:0}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap}
+
+/* Hero stats card */
+.hero-card{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:2rem;
+  box-shadow:0 0 40px rgba(255,255,255,.1), 0 0 80px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.15);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.hc-top{text-align:center;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:1.5rem}
+.hc-big{font-family:var(--H);font-size:4rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.03em}
+.hc-big sup{font-size:1.8rem;color:rgba(255,255,255,.5);vertical-align:super;margin-left:2px}
+.hc-label{font-family:var(--H);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:4px}
+.hc-item{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1.1rem}
+.hc-item:last-child{margin-bottom:0}
+.hc-icon{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.hc-icon svg{color:rgba(255,255,255,.5);width:14px;height:14px}
+.hc-text strong{display:block;font-family:var(--H);font-size:.72rem;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase}
+.hc-text p{font-size:.68rem;color:rgba(255,255,255,.4);margin-top:2px;line-height:1.55}
+
+/* ═══ STATS RIBBON ═══ */
+.ribbon{background:#fff;border-bottom:1px solid var(--g200);padding:0 2rem;margin:0}
+.ribbon-inner{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--g200)}
+.rib-item{padding:2rem 1.5rem;border-right:1px solid var(--g200);text-align:center}
+.rib-num{font-family:var(--H);font-size:2.5rem;font-weight:900;color:var(--g900);line-height:1;letter-spacing:-.02em}
+.rib-num span{color:var(--blue2)}
+.rib-lbl{font-family:var(--H);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-top:4px}
+.rib-desc{font-size:.73rem;color:var(--g500);margin-top:3px}
+
+/* ═══ PRODUCT CATEGORY CARDS ═══ */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.cat-card{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--g200);background:#fff;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer}
+.cat-card:hover{transform:translateY(-7px);box-shadow:var(--sh2);border-color:var(--g400)}
+.cat-img{aspect-ratio:4/3;overflow:hidden;background:var(--g100);position:relative;display:flex;align-items:center;justify-content:center}
+.cat-img-icon{font-size:3.5rem;opacity:.2}
+.cat-flag{position:absolute;top:.75rem;left:.75rem;background:var(--ink);color:#fff;font-family:var(--H);font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .6rem;border-radius:4px}
+.cat-body{padding:1.4rem 1.5rem}
+.cat-body h3{font-family:var(--H);font-size:1.05rem;font-weight:800;letter-spacing:-.01em;color:var(--g900);margin-bottom:.4rem}
+.cat-body p{font-size:.78rem;color:var(--g500);line-height:1.7;margin-bottom:1rem}
+.cat-arrow{display:flex;align-items:center;gap:.35rem;font-family:var(--H);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g900);transition:gap .2s}
+.cat-card:hover .cat-arrow{gap:.65rem}
+
+/* ═══ WHY US ═══ */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.why-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:2rem;transition:border-color .2s,box-shadow .2s,transform .2s}
+.why-card:hover{border-color:var(--g400);box-shadow:var(--sh);transform:translateY(-3px)}
+.why-num{font-family:var(--H);font-size:2.8rem;font-weight:900;color:var(--g200);line-height:1;margin-bottom:1rem;letter-spacing:-.03em}
+.why-card h3{font-family:var(--H);font-size:.97rem;font-weight:800;letter-spacing:.01em;color:var(--g900);margin-bottom:.6rem}
+.why-card p{font-size:.8rem;color:var(--g500);line-height:1.8}
+
+/* ═══ INDUSTRIES ═══ */
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.ind-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:1.75rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ind-card:hover{border-color:var(--g400);box-shadow:var(--sh);transform:translateY(-2px)}
+.ind-ico{width:42px;height:42px;border-radius:8px;background:var(--g100);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ind-ico svg{color:var(--ink);width:20px;height:20px}
+.ind-card h3{font-family:var(--H);font-size:.9rem;font-weight:800;letter-spacing:.01em;color:var(--g900);margin-bottom:.35rem}
+.ind-card p{font-size:.76rem;color:var(--g500);line-height:1.7}
+
+/* ═══ CTA BANNER ═══ */
+.cta-band{background:var(--ink);padding:5.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid rgba(255,255,255,.04);top:50%;left:50%;transform:translate(-50%,-50%)}
+.cta-band h2{font-family:var(--H);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.05;margin-bottom:.85rem;position:relative}
+.cta-band p{font-size:.93rem;color:rgba(255,255,255,.55);max-width:36rem;margin:0 auto 2.25rem;line-height:1.85;position:relative}
+.cta-band .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ═══ PAGE HERO VARIANT ═══ */
+.page-hero{background:var(--ink);padding:4rem 2rem;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;right:-80px;bottom:-80px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(255,255,255,.04)}
+.page-hero .wrap{position:relative;z-index:1}
+.page-hero h1{font-family:var(--H);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.1;margin-bottom:.6rem}
+.page-hero p{font-size:.92rem;color:rgba(255,255,255,.5);max-width:38rem;line-height:1.8}
+
+/* ═══ PRODUCTS PAGE ═══ */
+.prod-layout{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start}
+.sidebar{background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:1.75rem;position:sticky;top:86px}
+.sb-title{font-family:var(--H);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g400);margin-bottom:.85rem;padding-bottom:.75rem;border-bottom:1px solid var(--g200)}
+.cat-btn{width:100%;text-align:left;background:none;border:none;font-family:var(--H);font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--g600);padding:.65rem .9rem;border-radius:6px;margin-bottom:.15rem;transition:background .15s,color .15s;display:flex;align-items:center;justify-content:space-between}
+.cat-btn:hover{background:var(--g100)}
+.cat-btn.active{background:var(--ink);color:#fff}
+.sub-btn{width:100%;text-align:left;background:none;border:none;font-family:var(--B);font-size:.77rem;font-weight:500;color:var(--g500);padding:.45rem .9rem .45rem 1.6rem;border-radius:6px;margin-bottom:.1rem;transition:background .15s,color .15s}
+.sub-btn:hover{background:var(--g100);color:var(--g900)}
+.sub-btn.active{background:var(--g100);color:var(--g900);font-weight:600}
+
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:1.25rem}
+.prod-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.prod-card:hover{border-color:var(--g400);box-shadow:var(--sh);transform:translateY(-3px)}
+.prod-img{aspect-ratio:1/1;overflow:hidden;background:var(--g100);position:relative;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--g400)}
+.prod-code{position:absolute;top:.5rem;right:.5rem;background:var(--ink);color:#fff;font-family:var(--H);font-size:.58rem;font-weight:700;letter-spacing:.08em;padding:.2rem .5rem;border-radius:3px}
+.prod-body{padding:1rem}
+.prod-body h4{font-family:var(--H);font-size:.86rem;font-weight:800;color:var(--g900);margin-bottom:.3rem;line-height:1.3;letter-spacing:-.01em}
+.prod-body p{font-size:.72rem;color:var(--g500);line-height:1.65;margin-bottom:.65rem;display:-webkit-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-inq{font-family:var(--H);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g900);cursor:pointer;transition:color .15s}
+.prod-inq:hover{color:var(--blue2)}
+
+/* ═══ ABOUT ═══ */
+.about-2col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-wrap{border-radius:14px;overflow:hidden;box-shadow:var(--sh2);position:relative;background:#00318f;min-height:300px}
+.about-img-placeholder{font-size:5rem;opacity:.12}.about-img-wrap img{width:100%;height:420px;object-fit:cover;position:absolute;inset:0}
+.about-badge{position:absolute;bottom:1.5rem;left:1.5rem;background:var(--ink);color:#fff;border-radius:10px;padding:1.1rem 1.5rem}
+.ab-num{font-family:var(--H);font-size:2.4rem;font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff}
+.ab-lbl{font-family:var(--H);font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:3px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.ab-stat{background:var(--off);border:1.5px solid var(--g200);border-radius:var(--r);padding:1.25rem}
+.ab-stat .n{font-family:var(--H);font-size:1.9rem;font-weight:900;color:var(--g900);line-height:1;letter-spacing:-.02em}
+.ab-stat p{font-size:.7rem;color:var(--g500);margin-top:3px;letter-spacing:.03em}
+
+/* Global Supply compact in About */
+.global-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.gstrip-card{background:#fff;border:1.5px solid var(--g200);border-radius:8px;padding:1rem;text-align:center;transition:border-color .2s}
+.gstrip-card:hover{border-color:var(--g400)}
+.gstrip-card .flag{font-size:1.8rem;margin-bottom:.35rem}
+.gstrip-card h4{font-family:var(--H);font-size:.75rem;font-weight:700;color:var(--g900);letter-spacing:.02em}
+
+/* ═══ MARKETS (full page) ═══ */
+.market-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.market-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:1.5rem;text-align:center;transition:border-color .2s,box-shadow .2s}
+.market-card:hover{border-color:var(--g400);box-shadow:var(--sh)}
+.m-flag{font-size:2.4rem;margin-bottom:.5rem}
+.market-card h4{font-family:var(--H);font-size:.86rem;font-weight:800;letter-spacing:.02em;color:var(--g900)}
+
+/* ═══ CONTACT ═══ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;align-items:start}
+.c-info-panel{background:var(--ink);border-radius:14px;padding:2.5rem;color:#fff}
+.c-info-panel h3{font-family:var(--H);font-size:1.6rem;font-weight:900;letter-spacing:-.02em;margin-bottom:.5rem}
+.c-info-panel>p{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:2rem}
+.c-row{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:1.5rem}
+.c-ico{width:38px;height:38px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-ico svg{color:rgba(255,255,255,.6);width:17px;height:17px}
+.c-txt strong{display:block;font-family:var(--H);font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.25rem}
+.c-txt p,.c-txt a{font-size:.82rem;color:rgba(255,255,255,.75);line-height:1.8}
+.c-txt a{transition:color .15s}
+.c-txt a:hover{color:#fff}
+.soc-row{display:flex;gap:.6rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08)}
+.soc-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:background .15s}
+.soc-btn:hover{background:rgba(255,255,255,.16)}
+.soc-btn svg{color:rgba(255,255,255,.6);width:15px;height:15px}
+
+.form-panel{background:#fff;border:1.5px solid var(--g200);border-radius:14px;padding:2.5rem}
+.form-panel h3{font-family:var(--H);font-size:1.35rem;font-weight:900;letter-spacing:-.01em;color:var(--g900);margin-bottom:.3rem}
+.form-panel>p{font-size:.8rem;color:var(--g500);margin-bottom:1.75rem;line-height:1.7}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1.1rem}
+.fl{display:block;font-family:var(--H);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g600);margin-bottom:.4rem}
+.fi{width:100%;padding:.75rem 1rem;border:1.5px solid var(--g200);border-radius:7px;font-family:var(--B);font-size:.85rem;color:var(--g900);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.fi:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,49,143,.06)}
+.fi::placeholder{color:var(--g400)}
+textarea.fi{resize:vertical;min-height:105px}
+select.fi{appearance:none;cursor:pointer}
+
+/* ═══ SAMPLE REQUEST PAGE ═══ */
+.sample-hero-accent{
+  position:absolute;left:-60px;top:-60px;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 70%);
+}
+.sample-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start}
+/* .sample-info{} */
+.sample-info h2{font-family:var(--H);font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:900;letter-spacing:-.01em;color:var(--g900);margin-bottom:.75rem;line-height:1.1}
+.sample-info p{font-size:.88rem;color:var(--g500);line-height:1.85;margin-bottom:1.5rem}
+.sample-steps{display:flex;flex-direction:column;gap:1rem}
+.sample-step{display:flex;align-items:flex-start;gap:.85rem}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--H);font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text strong{display:block;font-family:var(--H);font-size:.82rem;font-weight:800;color:var(--g900);letter-spacing:.02em;margin-bottom:.2rem}
+.step-text p{font-size:.76rem;color:var(--g500);line-height:1.7}
+
+/* ═══ FOOTER ═══ */
+footer{background:#0a0e1a}
+.ft-top{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:2.5rem;padding:4rem 2rem 3rem}
+.ft-logo-wrap{width:100px;height:100px;border-radius:0%;overflow:hidden;margin-bottom:1rem;background:rgba(255,255,255,.08)}
+.ft-logo-wrap img{width:100px;height:100px;object-fit:contain;border-radius:0%;mix-blend-mode:screen;filter:brightness(1.15)}
+.ft-brand strong{font-family:var(--H);font-size:.92rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;display:block;margin-bottom:.4rem}
+.ft-brand p{font-size:.76rem;color:#94a3b8;line-height:1.8;margin-bottom:1.25rem}
+footer h4{font-family:var(--H);font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffffff;margin-bottom:1rem}
+footer ul{list-style:none}
+footer ul li{margin-bottom:.5rem}
+footer ul li a,footer ul li span{font-size:.76rem;color:#cbd5e1;transition:color .15s;cursor:pointer}
+footer ul li a:hover{color:#fff}
+.ft-soc{display:flex;gap:.5rem;margin-top:1rem}
+.ft-soc a{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:background .15s}
+.ft-soc a:hover{background:rgba(255,255,255,.14)}
+.ft-soc a svg{color:#94a3b8;width:14px;height:14px}
+.ft-bot{border-top:1px solid rgba(255,255,255,.12);padding:1.5rem 2rem;text-align:center;font-size:.72rem;color:#94a3b8;max-width:1340px;margin:0 auto}
+
+/* ═══ WHATSAPP ═══ */
+.wa{position:fixed;bottom:1.75rem;right:1.75rem;z-index:500;width:56px;height:56px;border-radius:50%;background:#25d366;box-shadow:0 6px 28px rgba(37,211,102,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,box-shadow .2s;animation:waPop .4s ease .6s both}
+@keyframes waPop{from{transform:scale(0)}to{transform:scale(1)}}
+.wa:hover{transform:scale(1.1);box-shadow:0 8px 36px rgba(37,211,102,.55)}
+.wa svg{color:#fff;width:28px;height:28px}
+.wa-label{position:fixed;bottom:2.1rem;right:4.9rem;z-index:499;background:var(--g900);color:#fff;font-family:var(--H);font-size:.7rem;font-weight:600;letter-spacing:.06em;padding:.45rem .85rem;border-radius:7px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.wa:hover+.wa-label{opacity:1;transform:translateX(0)}
+
+/* ═══ FADE IN ═══ */
+.fi-anim{opacity:0;transform:translateY(28px);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1)}
+.fi-anim.vis{opacity:1;transform:translateY(0)}
+
+/* ═══ RESPONSIVE ═══ */
+/* ═══ TABLET ═══ */
+@media(max-width:1100px){
+  /* Navbar */
+  .nb-center{display:none}
+  .hamburger{display:flex!important}
+  .nb-right{margin-left:auto}
+  .nb-cat span{display:none}
+
+  /* Hero */
+  .hero{padding:3.5rem 1.25rem}
+  .hero-grid{grid-template-columns:1fr;gap:0}
+  .hero-card{display:none}
+  .hero h1{font-size:clamp(2rem,6vw,3rem)}
+  .hero-sub{max-width:100%}
+  .hero-btns{flex-wrap:wrap}
+  .hero-btns .btn{flex:1;min-width:140px;justify-content:center}
+
+  /* Grids */
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .why-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .market-grid{grid-template-columns:repeat(2,1fr)}
+  .ind-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+
+  /* Products */
+  .prod-layout{grid-template-columns:1fr;gap:1.5rem}
+  .sidebar{position:static;top:auto}
+
+  /* About */
+  .about-2col{grid-template-columns:1fr;gap:2rem}
+  .ab-img-wrap img{height:280px}
+
+  /* Contact & Samples */
+  .contact-grid{grid-template-columns:1fr;gap:1.5rem}
+  .sample-grid{grid-template-columns:1fr;gap:1.5rem}
+
+  /* Footer */
+  .ft-top{grid-template-columns:1fr 1fr;gap:2rem}
+
+  /* Sections */
+  .sec{padding:4rem 1.25rem}
+}
+
+/* ═══ MOBILE ═══ */
+@media(max-width:768px){
+  /* Navbar */
+  .nb-left{padding:0 1rem}
+  .nb-brand{font-size:.88rem}
+  .nb-brand span{font-size:.48rem}
+  .nb-logo-wrap{width:36px;height:36px}
+  .nb-logo-wrap img{width:36px;height:36px;object-fit:contain}
+  #navbar .nav-inner,
+  #nb{height:62px}
+  #mm{top:62px;max-height:calc(100vh - 62px)}
+
+  /* Hero */
+  .hero{padding:3rem 1.25rem 2.5rem;min-height:auto}
+  .hero-eye{font-size:.58rem;padding:.28rem .8rem}
+  .hero h1{font-size:1.95rem;line-height:1.08}
+  .hero-sub{font-size:.88rem}
+  .hero-pills{gap:.4rem}
+  .hero-pill{font-size:.58rem;padding:.28rem .7rem}
+  .hero-btns{flex-direction:column;gap:.7rem}
+  .hero-btns .btn{width:100%;justify-content:center}
+
+  /* Stats ribbon */
+  .ribbon-inner,.rib-in{grid-template-columns:repeat(2,1fr)}
+  .rib-item,.rib-item{padding:1.25rem 1rem}
+  .rib-n,.rib-n{font-size:2rem}
+
+  /* Grids */
+  .cat-grid{grid-template-columns:1fr 1fr;gap:.85rem}
+  .cat-body{padding:1rem 1.1rem}
+  .cat-body h3{font-size:.95rem}
+  .cat-body p{font-size:.74rem}
+  .why-grid{grid-template-columns:1fr;gap:.85rem}
+  .ind-grid{grid-template-columns:1fr;gap:.85rem}
+  .global-strip{grid-template-columns:repeat(2,1fr);gap:.75rem}
+
+  /* About */
+  .about-2col{grid-template-columns:1fr;gap:1.75rem}
+  .ab-img-wrap{min-height:240px}
+  .ab-img-wrap img{height:240px}
+  .ab-stats{grid-template-columns:1fr 1fr;gap:.75rem}
+  .ab-stat{padding:.95rem}
+  .ab-stat .n{font-size:1.55rem}
+
+  /* Industries page cards */
+  .why-card{padding:1.4rem}
+
+  /* Products */
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:.85rem}
+  .sb,.sidebar{padding:1.25rem}
+  .cat-btn{font-size:.75rem;padding:.55rem .75rem}
+
+  /* Sections */
+  .sec{padding:3rem 1.25rem}
+  .sh,.sec-head{margin-bottom:2rem}
+  .sh h2,.sec-head h2{font-size:1.65rem}
+
+  /* Section tag */
+  .tag,.sec-tag{font-size:.58rem}
+
+  /* Page hero */
+  .ph,.page-hero{padding:2.5rem 1.25rem}
+  .ph h1,.page-hero h1{font-size:1.7rem}
+  .ph p,.page-hero p{font-size:.84rem}
+
+  /* CTA */
+  .cta,.cta-band{padding:3.5rem 1.25rem}
+  .cta h2,.cta-band h2{font-size:1.65rem}
+  .cta p,.cta-band p{font-size:.84rem}
+  .cta .btns,.cta-band .btns{flex-direction:column;align-items:center;gap:.7rem}
+  .cta .btns .btn,.cta-band .btns .btn{width:100%;max-width:320px;justify-content:center}
+
+  /* Contact & Samples */
+  .contact-grid,.c-grid{grid-template-columns:1fr;gap:1.25rem}
+  .c-panel,.contact-info-card{padding:1.75rem}
+  .c-panel h3{font-size:1.35rem}
+  .f-panel,.form-panel{padding:1.75rem}
+  .f2{grid-template-columns:1fr}
+  .sample-grid{grid-template-columns:1fr;gap:1.25rem}
+  .sample-info h2{font-size:1.45rem}
+  .sample-steps{gap:.75rem}
+
+  /* Footer */
+  .ft-top{grid-template-columns:1fr;gap:1.75rem;padding:3rem 1.25rem 2rem}
+  .ft-b{padding:1.25rem}
+
+  /* Industries detail rows */
+  [style*="grid-template-columns:180px"]{grid-template-columns:1fr!important}
+  [style*="grid-template-columns:200px"]{grid-template-columns:1fr!important}
+
+  /* Global strip 3-col → 2 */
+  [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
+
+  /* WhatsApp button */
+  .wa,.wa-float{bottom:1.25rem;right:1.25rem;width:48px;height:48px}
+  .wa svg,.wa-float svg{width:24px;height:24px}
+}
+
+/* ═══ SMALL MOBILE ═══ */
+@media(max-width:400px){
+  .cat-grid{grid-template-columns:1fr}
+  .prod-grid{grid-template-columns:1fr}
+  .ab-stats{grid-template-columns:1fr}
+  .global-strip{grid-template-columns:1fr}
+  .hero h1{font-size:1.75rem}
+  .rib-in,.ribbon-inner{grid-template-columns:1fr 1fr}
+  .nb-brand{display:none}
+}
+
+/* ═══ INDUSTRY ROW CARDS ═══ */
+.ind-row-card{display:grid;grid-template-columns:180px 1fr 200px;gap:2rem;align-items:start}
+@media(max-width:900px){
+  .ind-row-card{grid-template-columns:1fr!important}
+}
+
+/* ═══ MOBILE GAP FIX ═══ */
+@media(max-width:768px){
+  html,body{background:#f8fafc}
+  .page.active{background:#f8fafc}
+  .sec{background:#fff;padding:3rem 1.25rem;margin:0}
+  .sec-alt{background:var(--off);padding:3rem 1.25rem;margin:0}
+  section,div.rib,div.ribbon{margin:0;padding-left:1.25rem;padding-right:1.25rem}
+  .cta,.cta-band{padding:3rem 1.25rem;margin:0}
+  .ph,.page-hero{margin:0}
+  .hero{padding:3rem 1.25rem 2.5rem;margin:0}
+  /* Kill any accidental gaps from large padding */
+  .sec,.sec-alt,.cta,.cta-band,.ph,.page-hero,.hero,.ribbon,.rib{box-sizing:border-box}
+}
+@media(max-width:540px){
+  .sec{padding:2.5rem 1rem}
+  .sec-alt{padding:2.5rem 1rem}
+  .cta,.cta-band{padding:2.5rem 1rem}
+  .wrap,.wrap-md{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar">
+  <div class="nav-inner">
+    <div class="nb-left" onclick="showPage('home')">
+      <div class="nb-logo-wrap">
+        <img src="assets/logocolor.png" alt="Pearl International"/>
+      </div>
+      <div class="nb-brand">Pearl International<span>Since 1992</span></div>
+    </div>
+    <div class="nb-center">
+      <a class="active" onclick="showPage('home')">Home</a>
+      <a onclick="showPage('about')">About</a>
+      <a onclick="showPage('products')">Products</a>
+      <a onclick="showPage('industries')">Industries</a>
+      <a onclick="showPage('samples')">Request Samples</a>
+      <a onclick="showPage('contact')">Contact Us</a>
+    </div>
+    <div class="nb-right">
+      <button class="nb-cat" onclick="showPage('samples')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 10H3"/><path d="M21 6H3"/><path d="M21 14H3"/><path d="M21 18H3"/></svg>
+        <span>Request Samples</span>
+      </button>
+      <button class="hamburger" onclick="toggleMob()" aria-label="Menu">
+        <svg id="hOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="hClose" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" style="display:none"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<div id="mob-menu">
+  <a class="active" onclick="showPage('home');closeMob()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    Home
+  </a>
+  <a onclick="showPage('about');closeMob()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    About Us
+  </a>
+  <a onclick="showPage('products');closeMob()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+    Products
+  </a>
+  <a onclick="showPage('industries');closeMob()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+    Industries
+  </a>
+  <a onclick="showPage('samples');closeMob()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+    Request Samples
+  </a>
+  <a onclick="showPage('contact');closeMob()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    Contact Us
+  </a>
+  <button class="mob-cat" onclick="showPage('samples');closeMob()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/></svg>
+    Request Samples
+  </button>
+</div>
+
+<!-- ════ HOME ════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow"><span></span>Trusted B2B Manufacturer Since 1992</div>
+        <h1>Your Reliable Source<br/>for <span class="hl">Industrial PPE.</span></h1>
+        <p class="hero-sub">Factory-direct leather safety gloves and protective workwear. Supplying distributors, importers, and industrial buyers across 15+ global markets — with consistent quality and competitive pricing.</p>
+        <div class="hero-pills">
+          <div class="hero-pill"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Quality Certified</div>
+          <div class="hero-pill"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Global Export</div>
+          <div class="hero-pill"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>Bulk Orders</div>
+          <div class="hero-pill"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Custom OEM</div>
+        </div>
+        <div class="hero-btns">
+          <button class="btn btn-white" onclick="showPage('samples')">Request Samples <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <button class="btn btn-outline-w" onclick="showPage('products')">View Products</button>
+          <button class="btn btn-outline-w" onclick="window.open('catalogue.pdf','_blank')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg> Catalogue</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-top">
+          <div class="hc-big">30<sup>+</sup></div>
+          <div class="hc-label">Years of Manufacturing</div>
+        </div>
+        <div class="hc-item"><div class="hc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="hc-text"><strong>Rigorous Quality</strong><p>12-point inspection. Zero-defect commitment on every batch.</p></div></div>
+        <div class="hc-item"><div class="hc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="hc-text"><strong>15+ Export Markets</strong><p>UK, Australia, Germany, UAE, France &amp; more.</p></div></div>
+        <div class="hc-item"><div class="hc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><div class="hc-text"><strong>High Volume Output</strong><p>Large-scale monthly capacity with flexible MOQs available.</p></div></div>
+        <div class="hc-item"><div class="hc-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/></svg></div><div class="hc-text"><strong>Sample Program</strong><p>Request product samples before committing to bulk orders.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS RIBBON -->
+  <div class="ribbon">
+    <div class="ribbon-inner">
+      <div class="rib-item fi-anim"><div class="rib-num">30<span>+</span></div><div class="rib-lbl">Years Experience</div><div class="rib-desc">Est. 1992 Karachi</div></div>
+      <div class="rib-item fi-anim"><div class="rib-num">15<span>+</span></div><div class="rib-lbl">Global Markets</div><div class="rib-desc">UK, EU, UAE, AUS</div></div>
+      <div class="rib-item fi-anim"><div class="rib-num">500<span>K+</span></div><div class="rib-lbl">Monthly Output</div><div class="rib-desc">Pairs produced</div></div>
+      <div class="rib-item fi-anim"><div class="rib-num">100<span>%</span></div><div class="rib-lbl">Quality Checked</div><div class="rib-desc">Every single unit</div></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT CATEGORIES -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="sec-head center fi-anim">
+        <div class="sec-tag">Our Range</div>
+        <h2>Product Categories</h2>
+        <p>Manufactured to international standards for the world's most demanding industrial environments.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card fi-anim" onclick="showPage('products')">
+          <div class="cat-img"><img src="assets/product/14.png" alt="Safety Gloves" loading="lazy" style="width:100%;height:100%;object-fit:cover"/><div class="cat-flag">Bestseller</div></div>
+          <div class="cat-body"><h3>Safety Gloves</h3><p>Welding, driver, rigger and mechanic gloves for all industrial applications worldwide.</p><div class="cat-arrow">Explore Range <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+        </div>
+        <div class="cat-card fi-anim" onclick="showPage('products')">
+          <div class="cat-img"><img src="assets/product/38.png" alt="Industrial Aprons" loading="lazy" style="width:100%;height:100%;object-fit:cover"/></div>
+          <div class="cat-body"><h3>Industrial Aprons</h3><p>Heavy-duty leather aprons for welding, fabrication and chemical handling environments.</p><div class="cat-arrow">Explore Range <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+        </div>
+        <div class="cat-card fi-anim" onclick="showPage('products')">
+          <div class="cat-img"><img src="assets/product/40.png" alt="Protective Sleeves" loading="lazy" style="width:100%;height:100%;object-fit:cover"/></div>
+          <div class="cat-body"><h3>Protective Sleeves</h3><p>Full-length leather arm sleeves for heat and abrasion protection during welding work.</p><div class="cat-arrow">Explore Range <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+        </div>
+        <div class="cat-card fi-anim" onclick="showPage('products')">
+          <div class="cat-img"><img src="assets/product/41.jpg" alt="Industrial Uniforms" loading="lazy" style="width:100%;height:100%;object-fit:cover"/></div>
+          <div class="cat-body"><h3>Industrial Uniforms</h3><p>Durable coveralls and workwear with reflective strips for high-visibility compliance.</p><div class="cat-arrow">Explore Range <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head center fi-anim">
+        <div class="sec-tag">Why Partner With Us</div>
+        <h2>The Pearl International Advantage</h2>
+        <p>Three decades of manufacturing expertise, global supply capability, and uncompromising quality — built for serious B2B buyers.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fi-anim"><div class="why-num">01</div><h3>Factory-Direct Pricing</h3><p>No middlemen. Manufacturer-direct rates with volume discounts make us the most cost-effective supplier for distributors worldwide.</p></div>
+        <div class="why-card fi-anim"><div class="why-num">02</div><h3>Consistent Quality Control</h3><p>Every product undergoes a 12-point inspection before packaging. Our zero-defect commitment ensures reliable quality across every shipment.</p></div>
+        <div class="why-card fi-anim"><div class="why-num">03</div><h3>Scalable Production</h3><p>500,000+ pairs monthly with flexible MOQs. We scale with your business — from trial orders to full container loads.</p></div>
+        <div class="why-card fi-anim"><div class="why-num">04</div><h3>Global Export Experience</h3><p>Serving 15+ markets with full export documentation, compliance support and experienced cross-border logistics coordination.</p></div>
+        <div class="why-card fi-anim"><div class="why-num">05</div><h3>Custom OEM &amp; Private Label</h3><p>Your brand, your specifications. Complete private labeling and custom packaging for distributors and global brands.</p></div>
+        <div class="why-card fi-anim"><div class="why-num">06</div><h3>Sample-First Program</h3><p>Evaluate product quality before committing to bulk. We ship samples so you can verify standards before placing your first order.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES SNAP -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="sec-head center fi-anim">
+        <div class="sec-tag">Industries</div>
+        <h2>Industries We Serve</h2>
+        <p>Trusted protective products across demanding industrial sectors worldwide.</p>
+      </div>
+      <div class="ind-grid">
+        <div class="ind-card fi-anim"><div class="ind-ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><div><h3>Manufacturing</h3><p>Full protective apparel solutions for production lines, assembly and quality control.</p></div></div>
+        <div class="ind-card fi-anim"><div class="ind-ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><h3>Construction</h3><p>Site-ready protective gear for builders, contractors and project workers.</p></div></div>
+        <div class="ind-card fi-anim"><div class="ind-ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><div><h3>Oil &amp; Gas</h3><p>Chemical and flame-resistant options for upstream and downstream operations.</p></div></div>
+        <div class="ind-card fi-anim"><div class="ind-ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div><div><h3>Industrial Maintenance</h3><p>Versatile protection for maintenance and repair operations.</p></div></div>
+        <div class="ind-card fi-anim"><div class="ind-ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><h3>Logistics &amp; Warehousing</h3><p>Durable workwear combining safety, comfort and professional appearance.</p></div></div>
+        <div class="ind-card fi-anim"><div class="ind-ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><h3>Food Processing</h3><p>Hygiene-compliant protective apparel meeting strict food safety standards.</p></div></div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem"><button class="btn btn-outline-b btn-sm" onclick="showPage('industries')">View All Industry Solutions →</button></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Start With a Sample Order</h2>
+      <p>Before committing to bulk, evaluate our quality first. Request samples of any product and have them shipped directly to you.</p>
+      <div class="btns">
+        <button class="btn btn-white" onclick="showPage('samples')">Request Samples</button>
+        <button class="btn btn-outline-w" onclick="showPage('contact')">Get a Bulk Quote</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<div id="page-about" class="page">
+  <section class="page-hero">
+    <div class="wrap"><h1>About Pearl International</h1><p>Over 30 years of manufacturing excellence in industrial safety products, serving distributors and buyers across the globe.</p></div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="about-2col">
+        <div>
+          <div class="about-img-wrap">
+            <img src="data:image/png;base64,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" alt="Pearl International Manufacturing" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"/>
+            <div class="about-badge"><div class="ab-num">30+</div><div class="ab-lbl">Years of Excellence</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="sec-tag">Our Story</div>
+          <h2 style="font-family:var(--H);font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:800;letter-spacing:-.01em;color:var(--g900);margin:1rem 0 1.25rem;line-height:1.1">Manufacturing Excellence Since 1992</h2>
+          <p style="color:var(--g500);line-height:1.85;margin-bottom:1rem;font-size:.9rem">Pearl International is a leading manufacturer and bulk supplier of industrial safety products and protective workwear. Founded in 1992 in Karachi, Pakistan, we have built a reputation for consistent quality, reliable supply, and strong B2B partnerships across the globe.</p>
+          <p style="color:var(--g500);line-height:1.85;margin-bottom:1rem;font-size:.9rem">Our manufacturing facilities handle large-scale production while maintaining strict quality control. We serve distributors, importers, and industrial companies across UK, Australia, Europe, UAE and beyond — delivering products that protect workers in the world's most demanding environments.</p>
+          <p style="color:var(--g500);line-height:1.85;margin-bottom:2rem;font-size:.9rem">From premium leather welding gloves to industrial coveralls, every product reflects our commitment to quality, durability, and worker safety.</p>
+          <button class="btn btn-dark" onclick="showPage('samples')">Request Samples →</button>
+          <div class="about-stats">
+            <div class="ab-stat"><div class="n">30<span style="color:var(--blue2)">+</span></div><p>Years in Business</p></div>
+            <div class="ab-stat"><div class="n">15<span style="color:var(--blue2)">+</span></div><p>Export Markets</p></div>
+            <div class="ab-stat"><div class="n">500<span style="color:var(--blue2)">K+</span></div><p>Monthly Production</p></div>
+            <div class="ab-stat"><div class="n">100<span style="color:var(--blue2)">%</span></div><p>Quality Inspected</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Supply — compact in About -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="sec-head center fi-anim">
+        <div class="sec-tag">Global Reach</div>
+        <h2>Markets We Export To</h2>
+        <p>Established export relationships across 15+ countries with full documentation, compliance, and logistics support.</p>
+      </div>
+      <div class="global-strip">
+        <div class="gstrip-card fi-anim"><div class="flag">🇬🇧</div><h4>United Kingdom</h4></div>
+        <div class="gstrip-card fi-anim"><div class="flag">🇦🇺</div><h4>Australia</h4></div>
+        <div class="gstrip-card fi-anim"><div class="flag">🇩🇪</div><h4>Germany</h4></div>
+        <div class="gstrip-card fi-anim"><div class="flag">🇫🇷</div><h4>France</h4></div>
+        <div class="gstrip-card fi-anim"><div class="flag">🇦🇪</div><h4>UAE</h4></div>
+        <div class="gstrip-card fi-anim"><div class="flag">🇸🇦</div><h4>Saudi Arabia</h4></div>
+        <div class="gstrip-card fi-anim"><div class="flag">🇺🇸</div><h4>United States</h4></div>
+        <div class="gstrip-card fi-anim"><div class="flag">🌍</div><h4>15+ Markets</h4></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem" class="fi-anim">
+        <div style="background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:1.5rem">
+          <div style="font-family:var(--H);font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g400);margin-bottom:.5rem">Pricing</div>
+          <h4 style="font-family:var(--H);font-size:.95rem;font-weight:800;color:var(--g900);margin-bottom:.4rem">Factory-Direct Rates</h4>
+          <p style="font-size:.78rem;color:var(--g500);line-height:1.7">Volume discounts, transparent pricing, no hidden fees for distributor partners.</p>
+        </div>
+        <div style="background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:1.5rem">
+          <div style="font-family:var(--H);font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g400);margin-bottom:.5rem">Logistics</div>
+          <h4 style="font-family:var(--H);font-size:.95rem;font-weight:800;color:var(--g900);margin-bottom:.4rem">Reliable Freight</h4>
+          <p style="font-size:.78rem;color:var(--g500);line-height:1.7">Coordinated freight ensuring your shipment arrives on time, correctly packaged.</p>
+        </div>
+        <div style="background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:1.5rem">
+          <div style="font-family:var(--H);font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g400);margin-bottom:.5rem">Documentation</div>
+          <h4 style="font-family:var(--H);font-size:.95rem;font-weight:800;color:var(--g900);margin-bottom:.4rem">Full Export Support</h4>
+          <p style="font-size:.78rem;color:var(--g500);line-height:1.7">Compliance certificates, customs declarations and country-specific requirements handled.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band"><div class="wrap"><h2>Ready to Start?</h2><p>Request samples or get a bulk quotation. We respond within 24 hours.</p><div class="btns"><button class="btn btn-white" onclick="showPage('samples')">Request Samples</button><button class="btn btn-outline-w" onclick="showPage('contact')">Contact Us</button></div></div></section>
+</div>
+
+<!-- ════ PRODUCTS ════ -->
+<div id="page-products" class="page">
+  <section class="page-hero"><div class="wrap"><h1>Our Products</h1><p>Leather safety gloves and protective workwear for industrial applications worldwide.</p></div></section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="prod-layout">
+        <div><div class="sidebar"><div class="sb-title">Categories</div><div id="cat-nav"></div></div></div>
+        <div>
+          <div id="prod-header" style="margin-bottom:1.75rem"></div>
+          <div id="prod-grid" class="prod-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band"><div class="wrap"><h2>Request Product Samples</h2><p>Evaluate quality before committing to bulk. We ship samples worldwide.</p><div class="btns"><button class="btn btn-white" onclick="showPage('samples')">Request Samples</button><button class="btn btn-outline-w" onclick="showPage('contact')">Get a Quote</button></div></div></section>
+</div>
+
+<!-- ════ INDUSTRIES ════ -->
+<div id="page-industries" class="page">
+  <section class="page-hero"><div class="wrap"><h1>Industries We Serve</h1><p>Specialized protective solutions for the world's most demanding industrial environments.</p></div></section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head fi-anim"><div class="sec-tag">Our Reach</div><h2>Serving Diverse Industrial Sectors</h2><p>Pearl International supplies protective apparel to a wide range of industries, each with specific safety requirements that our products are designed to meet.</p></div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <div style="background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:2rem" class="ind-row-card" class="fi-anim">
+          <div><div style="width:52px;height:52px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><h3 style="font-family:var(--H);font-size:1.25rem;font-weight:800;color:var(--g900)">Manufacturing</h3></div>
+          <p style="color:var(--g500);font-size:.87rem;line-height:1.85">Manufacturing facilities require comprehensive protective apparel across production lines, assembly and quality control. Our products are designed for extended wear in multi-hazard environments.</p>
+          <div><h4 style="font-family:var(--H);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--g400);margin-bottom:.75rem">Key Requirements</h4><ul style="list-style:none"><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Machinery protection</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Chemical resistance</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Durability for reuse</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;display:flex;gap:.5rem">→ Professional look</li></ul></div>
+        </div>
+        <div style="background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:2rem" class="ind-row-card" class="fi-anim">
+          <div><div style="width:52px;height:52px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3 style="font-family:var(--H);font-size:1.25rem;font-weight:800;color:var(--g900)">Construction</h3></div>
+          <p style="color:var(--g500);font-size:.87rem;line-height:1.85">Construction sites present multiple hazards. Our heavy-duty apparel helps companies maintain safety standards while providing durable comfort for demanding job sites globally.</p>
+          <div><h4 style="font-family:var(--H);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--g400);margin-bottom:.75rem">Key Requirements</h4><ul style="list-style:none"><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Heavy-duty durability</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Debris protection</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Weather resistance</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;display:flex;gap:.5rem">→ Hi-vis compliance</li></ul></div>
+        </div>
+        <div style="background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:2rem" class="ind-row-card" class="fi-anim">
+          <div><div style="width:52px;height:52px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h3 style="font-family:var(--H);font-size:1.25rem;font-weight:800;color:var(--g900)">Oil &amp; Gas</h3></div>
+          <p style="color:var(--g500);font-size:.87rem;line-height:1.85">The oil and gas sector demands the highest safety standards. Our protective apparel meets stringent requirements of upstream, midstream and downstream operations.</p>
+          <div><h4 style="font-family:var(--H);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--g400);margin-bottom:.75rem">Key Requirements</h4><ul style="list-style:none"><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Chemical resistance</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Flame-resistant options</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;border-bottom:1px solid var(--g100);display:flex;gap:.5rem">→ Extreme environments</li><li style="font-size:.78rem;color:var(--g600);padding:.28rem 0;display:flex;gap:.5rem">→ Regulatory compliance</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band"><div class="wrap"><h2>Industry-Specific Solutions</h2><p>Tell us your sector and we'll recommend the right protective products for your workforce.</p><div class="btns"><button class="btn btn-white" onclick="showPage('samples')">Request Samples</button><button class="btn btn-outline-w" onclick="showPage('contact')">Contact Us</button></div></div></section>
+</div>
+
+<!-- ════ SAMPLE REQUEST ════ -->
+<div id="page-samples" class="page">
+  <section class="page-hero" style="position:relative">
+    <div class="sample-hero-accent"></div>
+    <div class="wrap" style="position:relative;z-index:1">
+      <h1>Request Product Samples</h1>
+      <p>Evaluate our quality before committing to bulk. Fill in the form and we'll arrange sample shipment directly to you.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sample-grid">
+        <!-- Left: Why samples -->
+        <div class="sample-info">
+          <div class="sec-tag">Sample Program</div>
+          <h2>See the Quality Before You Buy</h2>
+          <p>Serious buyers need to verify quality, feel the material, and test durability before placing large orders. Our sample program is designed exactly for that.</p>
+          <p style="margin-bottom:2rem">We work with distributors, importers, and procurement teams worldwide. Samples are dispatched within 3–5 business days after confirmation.</p>
+          <div class="sample-steps">
+            <div class="sample-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Submit Your Request</strong><p>Fill in the form with your product interest, quantity and shipping details.</p></div>
+            </div>
+            <div class="sample-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>We Confirm &amp; Pack</strong><p>Our team reviews your request and prepares your sample pack within 2 business days.</p></div>
+            </div>
+            <div class="sample-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Shipped to You</strong><p>Samples dispatched via international courier to your address with tracking details.</p></div>
+            </div>
+            <div class="sample-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>Evaluate &amp; Order Bulk</strong><p>Once satisfied, proceed to a bulk quotation. Most buyers order within 2 weeks.</p></div>
+            </div>
+          </div>
+          <div style="margin-top:2rem;padding:1.25rem 1.5rem;background:var(--off);border:1.5px solid var(--g200);border-radius:var(--r)">
+            <div style="font-family:var(--H);font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g400);margin-bottom:.5rem">Need to talk first?</div>
+            <p style="font-size:.82rem;color:var(--g600);line-height:1.7">WhatsApp us directly at <a href="https://wa.me/923232400137" target="_blank" style="color:var(--ink);font-weight:600;text-decoration:underline">+92 323 2400137</a> or email <a href="mailto:sales@pearlinternational.org" style="color:var(--ink);font-weight:600;text-decoration:underline">sales@pearlinternational.org</a></p>
+          </div>
+        </div>
+        <!-- Right: Form -->
+        <div>
+          <div class="form-panel">
+            <h3>Sample Request Form</h3>
+            <p>All fields marked * are required. We'll respond within 24 hours.</p>
+            <div id="sample-form-wrap">
+              <div class="f2">
+                <div class="fg"><label class="fl">Full Name *</label><input class="fi" id="sf-name" type="text" placeholder="John Smith"/></div>
+                <div class="fg"><label class="fl">Company Name *</label><input class="fi" id="sf-company" type="text" placeholder="Your Company Ltd."/></div>
+              </div>
+              <div class="f2">
+                <div class="fg"><label class="fl">Email Address *</label><input class="fi" id="sf-email" type="email" placeholder="john@company.com"/></div>
+                <div class="fg"><label class="fl">WhatsApp Number *</label><input class="fi" id="sf-whatsapp" type="tel" placeholder="+1 555 000 0000"/></div>
+              </div>
+              <div class="f2">
+                <div class="fg"><label class="fl">Country *</label><input class="fi" id="sf-country" type="text" placeholder="United Kingdom"/></div>
+                <div class="fg"><label class="fl">Quantity Interest</label>
+                  <select class="fi" id="sf-qty">
+                    <option value="">Select approximate volume</option>
+                    <option>Under 500 pairs/month</option>
+                    <option>500 – 2,000 pairs/month</option>
+                    <option>2,000 – 10,000 pairs/month</option>
+                    <option>10,000+ pairs/month</option>
+                    <option>One-time / project order</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg"><label class="fl">Product(s) Needed *</label>
+                <select class="fi" id="sf-product">
+                  <option value="">Select product category</option>
+                  <option>Welding Gloves (Cow Split Blue)</option>
+                  <option>Welding Gloves (Cow Split Red)</option>
+                  <option>Chrome Leather Welding Gloves</option>
+                  <option>Aramid Stitched Welding Gloves</option>
+                  <option>Driver Gloves</option>
+                  <option>Rigger Gloves</option>
+                  <option>Mechanic / Anti-Vibration Gloves</option>
+                  <option>Leather Aprons</option>
+                  <option>Protective Arm Sleeves</option>
+                  <option>Industrial Coveralls / Uniforms</option>
+                  <option>Multiple products (specify in notes)</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl">Shipping Address *</label><textarea class="fi" id="sf-address" rows="3" placeholder="Full shipping address including city, postcode and country"></textarea></div>
+              <div class="fg"><label class="fl">Additional Notes</label><textarea class="fi" id="sf-notes" rows="3" placeholder="Specific sizes, colours, certifications needed, or any other requirements..."></textarea></div>
+              <button class="btn btn-dark" style="width:100%;justify-content:center;font-size:.82rem" onclick="submitSampleForm()">
+                Submit Sample Request
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <p style="font-size:.7rem;color:var(--g400);text-align:center;margin-top:.85rem;line-height:1.6">By submitting you agree to be contacted by Pearl International regarding your sample request. We do not share your information with third parties.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════ CONTACT ════ -->
+<div id="page-contact" class="page">
+  <section class="page-hero"><div class="wrap"><h1>Contact Us</h1><p>Get in touch to discuss requirements, request a bulk quotation, or ask any questions. We respond within 24 hours.</p></div></section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="c-info-panel">
+          <h3>Get in Touch</h3>
+          <p>We welcome inquiries from distributors, importers, and industrial buyers worldwide.</p>
+          <div class="c-row"><div class="c-ico"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="c-txt"><strong>Email</strong><p><a href="mailto:sales@pearlinternational.org">sales@pearlinternational.org</a><br/><a href="mailto:pearlgloves@hotmail.com">pearlgloves@hotmail.com</a><br/><a href="mailto:official.pearlinternational@gmail.com">official.pearlinternational@gmail.com</a></p></div></div>
+          <div class="c-row"><div class="c-ico"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="c-txt"><strong>Phone</strong><p>Landline: +92 21 32370620<br/>Mobile: +92 300 3931059<br/>WhatsApp: <a href="https://wa.me/923232400137" target="_blank">+92 323 2400137</a></p></div></div>
+          <div class="c-row"><div class="c-ico"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="c-txt"><strong>Address</strong><p>126/2 Mumtaz Manzil, Bihar Colony<br/>Karachi, Pakistan</p></div></div>
+          <div class="c-row"><div class="c-ico"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="c-txt"><strong>Business Hours</strong><p>Mon–Fri: 9:00 AM – 6:00 PM (PKT)<br/><span style="font-size:.76rem;color:rgba(255,255,255,.35)">All inquiries answered within 24 hours.</span></p></div></div>
+          <div class="soc-row">
+            <a href="https://www.linkedin.com/company/pearl-international-manufacturing" target="_blank" class="soc-btn"><svg fill="currentColor" viewBox="0 0 24 24" width="15" height="15"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+            <a href="https://www.instagram.com/official.pearlinternational/" target="_blank" class="soc-btn"><svg fill="currentColor" viewBox="0 0 24 24" width="15" height="15"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="https://www.facebook.com/profile.php?id=61565845242094" target="_blank" class="soc-btn"><svg fill="currentColor" viewBox="0 0 24 24" width="15" height="15"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg></a>
+            <a href="https://wa.me/923232400137" target="_blank" class="soc-btn"><svg fill="currentColor" viewBox="0 0 24 24" width="15" height="15"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+          </div>
+        </div>
+        <div class="form-panel">
+          <h3>Send Us a Message</h3>
+          <p>Our team will get back to you within 24 hours.</p>
+          <div id="form-wrap">
+            <div class="f2">
+              <div class="fg"><label class="fl">Your Name *</label><input class="fi" id="fn" type="text" placeholder="John Smith"/></div>
+              <div class="fg"><label class="fl">Company *</label><input class="fi" id="fc" type="text" placeholder="Your Company Ltd."/></div>
+            </div>
+            <div class="f2">
+              <div class="fg"><label class="fl">Email *</label><input class="fi" id="fe" type="email" placeholder="john@company.com"/></div>
+              <div class="fg"><label class="fl">Phone</label><input class="fi" id="fp" type="tel" placeholder="+1 555 000 0000"/></div>
+            </div>
+            <div class="fg"><label class="fl">Country</label><input class="fi" id="fco" type="text" placeholder="United Kingdom"/></div>
+            <div class="fg"><label class="fl">Message *</label><textarea class="fi" id="fm" placeholder="Tell us about your requirements — product type, quantity, specifications..."></textarea></div>
+            <button class="btn btn-dark" style="width:100%;justify-content:center" onclick="submitForm()">Send Message <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <div class="ft-logo-wrap"><img src="assets/logowhite.png" alt="Pearl International"/></div>
+      <strong>Pearl International</strong>
+      <p>Pioneering Leather Safety Products Since 1992. Serving global B2B clients with quality, reliability and competitive pricing.</p>
+      <div class="ft-soc">
+        <a href="https://www.linkedin.com/company/pearl-international-manufacturing" target="_blank"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+        <a href="https://www.instagram.com/official.pearlinternational/" target="_blank"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61565845242094" target="_blank"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg></a>
+        <a href="https://wa.me/923232400137" target="_blank"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('products')">Products</a></li>
+        <li><a onclick="showPage('industries')">Industries</a></li>
+        <li><a onclick="showPage('samples')">Request Samples</a></li>
+        <li><a onclick="showPage('contact')">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><span>Safety Gloves</span></li>
+        <li><span>Welding Gloves</span></li>
+        <li><span>Driver Gloves</span></li>
+        <li><span>Industrial Aprons</span></li>
+        <li><span>Protective Sleeves</span></li>
+        <li><span>Industrial Uniforms</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><span>sales@pearlinternational.org</span></li>
+        <li><span>+92 21 32370620</span></li>
+        <li><span>+92 300 3931059</span></li>
+        <li><span>126/2 Mumtaz Manzil</span></li>
+        <li><span>Bihar Colony, Karachi</span></li>
+        <li><span>Pakistan</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot"><p>&copy; <span id="yr"></span> Pearl International. All rights reserved. | Karachi, Pakistan</p></div>
+</footer>
+
+<a href="https://wa.me/923232400137" target="_blank" class="wa" aria-label="WhatsApp">
+  <svg fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+<div class="wa-label">Chat on WhatsApp</div>
+
+<script>
+const catalog = {
+  'Safety Gloves': {
+    'Driver & Mechanic Gloves': [
+      {code:'P1-007',name:'Sheep/Goat Skin Gloves with Blue Interlock Back and Velcro Band Cuff', img:13},
+      {code:'P1-008',name:'Sheep/Goat Skin Gloves with Red Interlock Back and Velcro Band Cuff',img:12},
+      {code:'P1-009',name:'Sheep/Goat Skin Gloves with Red Interlock Back and Knit Wrist Cuff',img:11},
+      {code:'P1-010',name:'Cow Grain Driver Gloves with Cow Split Backing',img:3},
+      {code:'P1-011',name:'Goat Skin Driver Gloves with Red Border Piping and Open Cuff',img:9},
+      {code:'P1-012',name:'Goat Skin Driver Gloves with Split Leather Backing',img:10},
+      {code:'P1-015',name:'Cow Grain Driver Gloves with Velcro Band Cuff',img:2},
+      {code:'P1-016',name:'Sheep Skin Driver Gloves with Cow Split Back',img:8},
+      {code:'P1-017',name:'Sheep Skin Driver Gloves with Velcro Band Cuff',img:5},
+      {code:'P1-018',name:'Sheep Skin Driver Gloves with Blue Border Piping and Open Cuff',img:1},
+      {code:'P1-019',name:'Goat Skin Driver Gloves with Red Border Piping and Open Cuff',img:4},
+      {code:'P1-020',name:'Goat Skin Driver Gloves with Black Border Piping and Open Cuff',img:7},
+      {code:'P1-021',name:'Goat Skin Driver Gloves with Split Leather Backing',img:6},
+      {code:'P1-022',name:'Goat Skin Mechanic Gloves with Red Fabric Back',img:14},
+      {code:'P1-023',name:'Cow Grain Yellow Leather Mechanic Gloves with Black Fabric Back',img:15},
+      {code:'P1-024',name:'Goat Skin Gloves with Black Waterproof Cloth Back',img:16},
+    ],
+    'Welding Gloves': [
+      {code:'P1-025',name:'Cow Split Blue Welding Gloves with Piping and Fleece Lining',img:23},
+      {code:'P1-026',name:'Cow Split Red Welding Gloves with Piping and Fleece Lining',img:24},
+      {code:'P1-027',name:'Cow Split Black Welding Gloves with Piping and Fleece Lining',img:17},
+      {code:'P1-028',name:'White Leather Welding Gloves with Red Cuff and Soft Inner Lining',img:18},
+      {code:'P1-029',name:'Cow-Grain TIG Welder Gloves with Cow-Split Back and Cow-Split Cuff',img:19},
+      {code:'P1-030',name:'Cow-Grain TIG Welder Gloves with Cow-Split Cuff',img:22},
+      {code:'P1-031',name:'Goat-Skin TIG Welder Gloves with Cow-Split Cuff',img:21},
+    ],
+    'Rigger Gloves': [
+      {code:'P1-001',name:'Cow Split Standard Rigger Gloves with Yellow Cloth Back and Rubberized Cuff',img:28},
+      {code:'P1-002',name:'Cow Split Superior Rigger Gloves with Green Cloth Back and Rubberized Cuff',img:27},
+      {code:'P1-003',name:'Cow Split Superior Rigger Gloves with Red Cloth Back and Rubberized Cuff',img:29},
+      {code:'P1-004',name:'Cow Split Standard Rigger Gloves with Stripe Cloth Back and Rubberized Cuff',img:25},
+      {code:'P1-005',name:'Cow Split Double Palm Rigger Gloves with Yellow Cloth Back and Rubberized Cuff',img:26},
+      {code:'P1-006',name:'Cow Split Economy Rigger Gloves with Candy Cloth Backing and Rubberized Cuff',img:30},
+    ],
+    'Knit Work Gloves': [
+      {code:'P1-032',name:'Gray and Black Nitrile/Polyurethane Coated Gloves',img:31},
+      {code:'P1-033',name:'Black Crinkle-Finished Coated Gloves with Orange Shell',img:32},
+      {code:'P1-034',name:'White Knit Cotton/Poly String Gloves',img:33},
+      {code:'P1-035',name:'Gray Dipped/Palm Coated Gloves with Extended Cuff',img:34},
+    ],
+    'Dotted Grip Gloves': [
+      {code:'P1-036',name:'Dotted Canvas/Knit Gloves',img:35},
+      {code:'P1-037',name:'Fully Coated Grip Gloves',img:36},
+      {code:'P1-038',name:'PVC Dotted Hybrid Gloves',img:37},
+    ],
+  },
+  'Industrial Aprons': {
+    'Leather Aprons': [
+      {code:'P1-101',name:'Grey Leather Heavy-Duty Industrial Apron',img:38},
+    ],
+    'Cotton Aprons': [
+      {code:'P1-102',name:'White Cotton Industrial Apron with Front Pocket',img:39},
+    ],
+  },
+  'Protective Sleeves': {
+    'Arm Sleeves': [
+      {code:'P1-103',name:'Leather Arm Sleeves',img:40},
+    ],
+  },
+  'Industrial Uniform': {
+    'Coveralls': [
+      {code:'P1-104',name:'Worker Coverall',img:'coverall'},
+      {code:'P1-105',name:'Worker Jacket (Navy Blue)',img:'jacket'},
+      {code:'P1-106',name:'Worker Trouser (Navy Blue)',img:'trouser'},
+    ],
+  },
+};
+
+let aC='Safety Gloves',aS='Welding Gloves';
+
+function renderProducts(){
+  const nav=document.getElementById('cat-nav');nav.innerHTML='';
+  Object.keys(catalog).forEach(cat=>{
+    const b=document.createElement('button');b.className='cat-btn'+(cat===aC?' active':'');
+    b.innerHTML=cat+'<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+    b.onclick=()=>{aC=cat;aS=Object.keys(catalog[cat])[0];renderProducts()};nav.appendChild(b);
+    if(cat===aC){Object.keys(catalog[cat]).forEach(sub=>{
+      const sb=document.createElement('button');sb.className='sub-btn'+(sub===aS?' active':'');
+      sb.textContent=sub;sb.onclick=()=>{aS=sub;renderProducts()};nav.appendChild(sb);
+    });}
+  });
+  document.getElementById('prod-header').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:1.25rem;border-bottom:1.5px solid var(--g200)"><div><h2 style="font-family:var(--H);font-size:1.55rem;font-weight:900;letter-spacing:-.01em;color:var(--g900)">${aS}</h2><p style="font-size:.76rem;color:var(--g400);margin-top:.25rem">${catalog[aC][aS].length} products · all available for bulk order</p></div><button class="btn btn-dark btn-sm" onclick="showPage('samples')">Request Samples →</button></div>`;
+  document.getElementById('prod-grid').innerHTML=catalog[aC][aS].map(p=>`<div class="prod-card"><div class="prod-img">${p.img ? '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">' : '<span style="font-size:2.5rem;opacity:.25">'+p.icon+'</span>'}<div class="prod-code">${p.code}</div></div><div class="prod-body"><h4>${p.name}</h4><p>${p.desc}</p><div class="prod-inq" onclick="showPage('samples')">Request Sample →</div></div></div>`).join('');
+}
+
+const pages=['home','about','products','industries','samples','contact'];
+function showPage(id){
+  pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('active',p===id));
+  document.querySelectorAll('.nb-center a,#mob-menu a').forEach(a=>{
+    a.classList.remove('active');
+    if((a.getAttribute('onclick')||'').includes("'"+id+"'"))a.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='products')renderProducts();
+  setTimeout(observeFade,100);
+}
+
+let mO=false;
+function toggleMob(){mO=!mO;document.getElementById('mob-menu').style.display=mO?'block':'none';document.getElementById('hOpen').style.display=mO?'none':'block';document.getElementById('hClose').style.display=mO?'block':'none';}
+function closeMob(){mO=false;document.getElementById('mob-menu').style.display='none';document.getElementById('hOpen').style.display='block';document.getElementById('hClose').style.display='none';}
+
+function observeFade(){
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:0.1});
+  document.querySelectorAll('.fi-anim:not(.vis)').forEach(el=>obs.observe(el));
+}
+
+function submitForm(){
+  const n=document.getElementById('fn').value.trim(),c=document.getElementById('fc').value.trim(),e=document.getElementById('fe').value.trim(),m=document.getElementById('fm').value.trim();
+  if(!n||!c||!e||!m){alert('Please fill in all required fields.');return;}
+  document.getElementById('form-wrap').innerHTML=`<div style="background:#f8fafc;border:1.5px solid var(--g200);border-radius:12px;padding:3.5rem;text-align:center"><div style="width:56px;height:56px;background:var(--g100);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="font-family:var(--H);font-size:1.5rem;font-weight:900;color:var(--g900);margin-bottom:.5rem">Message Sent!</h3><p style="color:var(--g500);font-size:.88rem">Thank you, ${n}! Our team will get back to you within 24 hours.</p></div>`;
+}
+
+function submitSampleForm(){
+  const n=document.getElementById('sf-name').value.trim(),c=document.getElementById('sf-company').value.trim(),e=document.getElementById('sf-email').value.trim(),w=document.getElementById('sf-whatsapp').value.trim(),co=document.getElementById('sf-country').value.trim(),a=document.getElementById('sf-address').value.trim(),pr=document.getElementById('sf-product').value;
+  if(!n||!c||!e||!w||!co||!a||!pr){alert('Please fill in all required fields.');return;}
+  document.getElementById('sample-form-wrap').innerHTML=`<div style="background:#f8fafc;border:1.5px solid var(--g200);border-radius:12px;padding:3.5rem;text-align:center"><div style="width:60px;height:60px;background:var(--g100);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="font-family:var(--H);font-size:1.6rem;font-weight:900;color:var(--g900);margin-bottom:.6rem">Sample Request Submitted!</h3><p style="color:var(--g500);font-size:.88rem;line-height:1.7;max-width:28rem;margin:0 auto">Thank you, ${n}! We've received your sample request for <strong>${pr}</strong>. Our team will contact you on WhatsApp or email within 24 hours to confirm and arrange shipment.</p><p style="margin-top:1.25rem;font-size:.8rem;color:var(--g400)">Questions? WhatsApp us at <a href="https://wa.me/923232400137" style="color:var(--ink);font-weight:600">+92 323 2400137</a></p></div>`;
+}
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+(function(){
+  const codeToImage = {
+    'P1-025':'assets/product/23.png',
+    'P1-026':'assets/product/24.png',
+    'P1-027':'assets/product/17.png',
+    'P1-028':'assets/product/18.png',
+    'P2-015':'assets/product/2.png',
+    'P2-016':'assets/product/8.png',
+    'P2-017':'assets/product/5.png',
+    'P1-101':'assets/product/39.png',
+    'P1-102':'assets/product/38.png',
+    'P4-201':'assets/product/14.png',
+    'P4-202':'assets/product/15.png',
+    'P1-007':'assets/product/13.png',
+    'P1-008':'assets/product/12.png',
+    'P1-009':'assets/product/11.png',
+    'P1-010':'assets/product/3.png',
+    'P1-011':'assets/product/9.png',
+    'P1-012':'assets/product/10.png',
+    'P1-029':'assets/product/19.png',
+    'P1-030':'assets/product/22.png',
+    'P1-031':'assets/product/21.png',
+    'P1-015':'assets/product/2.png',
+    'P1-016':'assets/product/8.png',
+    'P1-017':'assets/product/5.png',
+    'P1-018':'assets/product/1.png',
+    'P1-019':'assets/product/4.png',
+    'P1-020':'assets/product/7.png',
+    'P1-021':'assets/product/6.png',
+    'P1-022':'assets/product/14.png',
+    'P1-023':'assets/product/15.png',
+    'P1-024':'assets/product/16.png',
+    'P1-001':'assets/product/28.png',
+    'P1-002':'assets/product/27.png',
+    'P1-003':'assets/product/29.png',
+    'P1-004':'assets/product/25.png',
+    'P1-005':'assets/product/26.png',
+    'P1-006':'assets/product/30.png',
+    'P1-032':'assets/product/31.png',
+    'P1-033':'assets/product/32.png',
+    'P1-034':'assets/product/33.png',
+    'P1-035':'assets/product/34.png',
+    'P1-036':'assets/product/35.png',
+    'P1-037':'assets/product/36.png',
+    'P1-038':'assets/product/37.png',
+    'P1-103':'assets/product/40.png',
+    'P1-104':'assets/product/42.png',
+    'P1-105':'assets/product/43.png',
+    'P1-106':'assets/product/44.png',
+    
+
+  };
+  Object.values(catalog).forEach(subs=>{
+    Object.values(subs).forEach(products=>{
+      products.forEach(p=>{
+        const code = (p.code||'').trim().toUpperCase();
+        if(codeToImage[code]) p.img = codeToImage[code];
+      });
+    });
+  });
+})();
+
+renderProducts();
+observeFade();
+</script>
+</body>
+</html>
